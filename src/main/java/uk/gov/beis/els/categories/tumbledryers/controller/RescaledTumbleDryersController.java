@@ -30,7 +30,7 @@ import uk.gov.beis.els.util.ControllerUtils;
 @Controller
 @RequestMapping("/categories/tumble-dryers/rescaled")
 public class RescaledTumbleDryersController {
-  private static final String BREADCRUMB_STAGE_TEXT = "Rescaled tumble dryers";
+  private static final String BREADCRUMB_STAGE_TEXT = "Tumble dryers";
 
   private final BreadcrumbService breadcrumbService;
   private final DocumentRendererService documentRendererService;
@@ -102,9 +102,7 @@ public class RescaledTumbleDryersController {
     ControllerUtils.addShowRescaledInternetLabelGuidance(modelAndView);
     ControllerUtils.addErrorSummary(modelAndView, errors);
 
-    breadcrumbService.addBreadcrumbToModel(modelAndView);
-    breadcrumbService.pushBreadcrumb(modelAndView, TumbleDryerTypeController.BREADCRUMB_STAGE_TEXT, ReverseRouter.route(on(TumbleDryerTypeController.class).renderTumbleDryerTypeForm(null)));
-    breadcrumbService.pushLastBreadcrumb(modelAndView, BREADCRUMB_STAGE_TEXT);
+    breadcrumbService.addLastBreadcrumbToModel(modelAndView, BREADCRUMB_STAGE_TEXT);
 
     return modelAndView;
   }
